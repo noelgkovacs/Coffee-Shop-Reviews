@@ -7,6 +7,8 @@
   <meta name="description" content="Discover fictional coffee shop recommendations, campus coffee guides, and study spot ideas in Iowa City.">
   <title>Bean There Iowa City | Home</title>
 
+  <link rel="icon" type="image/png" href="images/bean-there-logo.png">
+
   <style>
     :root {
       --coffee: #4b3028;
@@ -51,6 +53,22 @@
       padding: 24px 0 0;
     }
 
+    /* Logo and website branding */
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .brand-logo {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      display: block;
+    }
+
     .brand {
       color: white;
       text-decoration: none;
@@ -58,7 +76,7 @@
     }
 
     .tagline {
-      margin: 4px 0 20px;
+      margin: 4px 0 0;
       color: #f0dfcd;
     }
 
@@ -94,16 +112,19 @@
     }
 
     h1 {
-      font-size: clamp(2.2rem, 6vw, 3.5rem);
-      margin: 10px 0 16px;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      margin: 10px 0 20px;
+      color: var(--coffee);
     }
 
     h2 {
       font-size: clamp(1.55rem, 4vw, 2.15rem);
+      color: var(--coffee);
     }
 
     h3 {
       font-size: 1.35rem;
+      color: var(--coffee);
     }
 
     .eyebrow {
@@ -111,19 +132,78 @@
       letter-spacing: 2px;
       font-weight: bold;
       font-size: .78rem;
-      color: var(--rust);
+      color: #87472f;
     }
+
+    /* Homepage hero section */
 
     .hero {
       background: var(--tan);
-      border-radius: 14px;
-      padding: clamp(25px, 6vw, 52px);
-      margin-bottom: 32px;
+      border-radius: 18px;
+      padding: clamp(25px, 5vw, 48px);
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      align-items: center;
+      gap: 38px;
     }
 
-    .hero p, .intro {
+    .hero-content {
+      max-width: 600px;
+    }
+
+    .hero-content p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* Oval arch espresso photograph */
+
+    .hero-visual {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-image {
+      width: 100%;
+      max-width: 350px;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 50% 50% 45% 45% / 38% 38% 32% 32%;
+      border: 6px solid var(--cream);
+      box-shadow: 0 8px 22px rgba(75, 48, 40, .14);
+      display: block;
+    }
+
+    .hero-caption {
+      color: var(--muted);
+      font-size: .75rem;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* Decorative brand statement */
+
+    .brand-banner {
+      background: var(--coffee);
+      color: var(--cream);
+      text-align: center;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 42px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      letter-spacing: .5px;
+    }
+
+    .intro {
       max-width: 760px;
     }
+
+    /* Homepage navigation cards */
 
     .page-grid {
       display: grid;
@@ -139,6 +219,12 @@
       padding: 24px;
       display: flex;
       flex-direction: column;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .page-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 18px rgba(75, 48, 40, .10);
     }
 
     .page-card h3 {
@@ -160,10 +246,11 @@
       color: white;
       text-decoration: none;
       font-weight: bold;
-      padding: 10px 15px;
+      padding: 12px 18px;
       border-radius: 6px;
       margin-top: 10px;
       align-self: flex-start;
+      transition: background .2s ease;
     }
 
     .button-link:hover,
@@ -174,15 +261,21 @@
 
     .tip {
       background: #f3e7d9;
-      padding: 20px 23px;
+      padding: 24px 28px;
       border-radius: 10px;
       margin-top: 32px;
     }
+
+    /* Footer */
 
     footer {
       background: #30231e;
       color: #f9efe3;
       padding: 28px 0 0;
+    }
+
+    footer h3 {
+      color: var(--cream);
     }
 
     footer a {
@@ -197,9 +290,28 @@
       margin-top: 20px;
     }
 
+    /* Mobile-friendly layout */
+
     @media (max-width: 760px) {
       .header-inner, main, .footer-inner {
         width: 92%;
+      }
+
+      .brand-row {
+        gap: 12px;
+      }
+
+      .brand-logo {
+        width: 80px;
+        height: 80px;
+      }
+
+      .brand {
+        font-size: 1.5rem;
+      }
+
+      .tagline {
+        font-size: .85rem;
       }
 
       nav {
@@ -214,8 +326,35 @@
         padding-top: 26px;
       }
 
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+
+      .hero-image {
+        max-width: 280px;
+      }
+
+      .hero-content {
+        max-width: 100%;
+      }
+
       .page-grid {
         grid-template-columns: 1fr;
+      }
+
+      .brand-banner {
+        margin-bottom: 28px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page-card, .button-link {
+        transition: none;
+      }
+
+      .page-card:hover {
+        transform: none;
       }
     }
   </style>
@@ -229,8 +368,28 @@
 
   <header>
     <div class="header-inner">
-      <a class="brand" href="index.html">Bean There Iowa City</a>
-      <p class="tagline">A friendly guide to your next favorite cup.</p>
+
+      <div class="brand-row">
+
+        <a href="index.html" aria-label="Bean There Iowa City homepage">
+          <img
+            class="brand-logo"
+            src="images/bean-there-logo.png"
+            alt="Bean There Iowa City coffee shop logo"
+          >
+        </a>
+
+        <div>
+          <a class="brand" href="index.html">
+            Bean There Iowa City
+          </a>
+
+          <p class="tagline">
+            A friendly guide to your next favorite cup.
+          </p>
+        </div>
+
+      </div>
 
       <nav aria-label="Main navigation">
         <a href="index.html" aria-current="page">Home</a>
@@ -239,35 +398,74 @@
         <a href="study-spots.html">Study Spots</a>
         <a href="contact.html">Contact Us</a>
       </nav>
+
     </div>
   </header>
 
   <main>
 
+    <!-- HOMEPAGE HERO SECTION -->
+
     <section class="hero">
-      <span class="eyebrow">Welcome to Bean There</span>
 
-      <h1>Find Your Next Favorite Coffee Spot in Iowa City</h1>
+      <div class="hero-content">
 
-      <p>
-        Looking for a coffee break between classes, a place to catch up with
-        friends, or a comfortable spot to study? Bean There Iowa City is a
-        friendly guide designed to help you explore coffee shop ideas and
-        find a setting that fits your day.
-      </p>
+        <span class="eyebrow">
+          Welcome to Bean There
+        </span>
 
-      <p>
-        Browse our guides to discover imagined café recommendations, campus
-        coffee ideas, and study spot suggestions for students.
-      </p>
+        <h1>
+          Find Your Next Favorite Coffee Spot in Iowa City
+        </h1>
 
-      <a class="button-link" href="best-coffee-shops.html">
-        Explore Coffee Shops
-      </a>
+        <p>
+          Looking for a coffee break between classes, a place to catch up with
+          friends, or a comfortable spot to study? Bean There Iowa City is a
+          friendly guide designed to help you explore coffee shop ideas and
+          find a setting that fits your day.
+        </p>
+
+        <p>
+          Browse our guides to discover imagined café recommendations, campus
+          coffee ideas, and study spot suggestions for students.
+        </p>
+
+        <a class="button-link" href="best-coffee-shops.html">
+          Explore Coffee Shops
+        </a>
+
+      </div>
+
+      <figure class="hero-visual">
+
+        <img
+          class="hero-image"
+          src="images/espresso-barista.png"
+          alt="A barista preparing coffee using an espresso machine in a cozy café"
+          fetchpriority="high"
+        >
+
+        <figcaption class="hero-caption">
+          AI-generated café imagery for educational purposes.
+        </figcaption>
+
+      </figure>
+
     </section>
 
+    <!-- BRAND STATEMENT -->
+
+    <div class="brand-banner">
+      Good Coffee. Great Spaces. Your Next Favorite Spot.
+    </div>
+
+    <!-- EXPLORE OUR GUIDES -->
+
     <section class="intro">
-      <span class="eyebrow">Explore our guides</span>
+
+      <span class="eyebrow">
+        Explore our guides
+      </span>
 
       <h2>What Are You Looking For?</h2>
 
@@ -275,12 +473,16 @@
         Whether you need a quick coffee before class or a place to settle in
         with your laptop, start with one of our guides.
       </p>
+
     </section>
 
     <section class="page-grid">
 
       <article class="page-card">
-        <span class="eyebrow">Our recommendations</span>
+
+        <span class="eyebrow">
+          Our recommendations
+        </span>
 
         <h3>Best Coffee Shops</h3>
 
@@ -293,10 +495,14 @@
         <a class="button-link" href="best-coffee-shops.html">
           View Coffee Shops
         </a>
+
       </article>
 
       <article class="page-card">
-        <span class="eyebrow">Campus coffee guide</span>
+
+        <span class="eyebrow">
+          Campus coffee guide
+        </span>
 
         <h3>Near the University</h3>
 
@@ -309,10 +515,14 @@
         <a class="button-link" href="near-university.html">
           Explore Campus Ideas
         </a>
+
       </article>
 
       <article class="page-card">
-        <span class="eyebrow">Study-friendly ideas</span>
+
+        <span class="eyebrow">
+          Study-friendly ideas
+        </span>
 
         <h3>Study Spots</h3>
 
@@ -325,11 +535,15 @@
         <a class="button-link" href="study-spots.html">
           Find Study Spots
         </a>
+
       </article>
 
     </section>
 
+    <!-- COFFEE BREAK TIPS -->
+
     <section class="tip">
+
       <h2>Make Your Next Coffee Break Count</h2>
 
       <p>
@@ -343,28 +557,40 @@
         Remember to check real business hours, menus, and locations before
         visiting an actual coffee shop.
       </p>
+
     </section>
 
   </main>
 
   <footer>
+
     <div class="footer-inner">
+
       <h3>Bean There Iowa City</h3>
 
-      <p>A fictional guide for a University of Iowa class project.</p>
+      <p>
+        A fictional guide for a University of Iowa class project.
+      </p>
 
       <p>
         <a href="index.html">Home</a> ·
         <a href="best-coffee-shops.html">Best Coffee Shops</a> ·
         <a href="near-university.html">Near the University</a> ·
-        <a href="study-spots.html">Study Spots</a>
+        <a href="study-spots.html">Study Spots</a> ·
         <a href="contact.html">Contact Us</a>
       </p>
+
+      <p>
+        Website branding and café imagery were created with AI assistance
+        for educational purposes.
+      </p>
+
     </div>
 
     <div class="notice">
       This is a fictional website created for educational purposes as part of MKTG:4400 at the University of Iowa. It is not a real business.
     </div>
+
   </footer>
 
 </body>
